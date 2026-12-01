@@ -57,16 +57,26 @@ experience:
   present: "Hoy"
   bullets:
     - - >-
+        Desarrollé funcionalidades backend para la plataforma interna de chat agéntico de MercadoLibre (Node.js, MongoDB): integración de tools MCP con OAuth por usuario, respuestas de múltiples proveedores LLM con streaming SSE y gestión del historial de conversaciones.
+      - >-
+        Construí servidores MCP que exponen herramientas y datos internos a los agentes del chat, haciendo accesibles sistemas de la compañía desde conversaciones en lenguaje natural.
+      - >-
+        Desarrollé el backend en Go del chat de Fury for Business: ciclo de vida de conversaciones con metadatos y contenido separados entre NoSQL y KVS, ejecución multi-agente con n8n con timeouts y recuperación de conversaciones trabadas, respuestas basadas en documentos vía el servicio RAG interno y analítica de interacciones en BigQuery.
+      - >-
+        Entregué dos microservicios Go en Fury: un gateway NoSQL con manejo de PII (DSL de consultas con patrón Command, cifrado por campo con CKaaS) y un servicio de Web Push (VAPID, RFC 8292/8030) con suscripciones idempotentes y métricas OpenTelemetry.
+      - >-
+        Construí micro frontends React (Webpack Module Federation, Zustand) para el chat IA con streaming SSE en tiempo real y autenticación OAuth de agentes, y contribuí a un generador de slides con IA (Next.js, exportación PDF/PPTX).
+    - - >-
         Diseñé y entregué una plataforma de adquirencia cloud-native 12-factor para
         procesar transacciones financieras con microservicios Kotlin/Spring Boot en AWS EKS.
       - >-
         Construí un pipeline de ingesta de datos con AWS Lambda (Python/Go) disparado
         desde S3 para procesar archivos .gz, validar modelos de dominio y generar reportes .csv.
       - >-
-        Lideré la arquitectura event-driven con Apache Kafka, aumentando ingresos y
+        Impulsé la arquitectura event-driven con Apache Kafka, aumentando ingresos y
         eliminando la operación manual del equipo financiero.
       - >-
-        Conduje sesiones de diseño de soluciones y colaboré con stakeholders en
+        Contribuí en sesiones de diseño de arquitectura y colaboré con stakeholders en
         refinamiento, planificación y entrega.
     - - >-
         Desarrollé microservicios de core banking para seguimiento de activos financieros
@@ -115,3 +125,39 @@ contact_modal:
   message_placeholder: "Contame un poco sobre tu proyecto..."
   send: "Enviar"
   cancel: "Cancelar"
+
+resume:
+  file_name: "Luciano_Ditzel_CV_ES"
+  headline: "Senior Software Engineer — Sistemas distribuidos · Plataforma · IA"
+  summary: >-
+    Ingeniero de software con más de 7 años construyendo sistemas distribuidos
+    cloud-native para fintech, banca y e-commerce: microservicios en Kotlin/Java y Go,
+    arquitecturas event-driven con Apache Kafka y plataformas Kubernetes en AWS.
+    Recientemente trabajé en la plataforma GenAI de MercadoLibre, desarrollando backends
+    para un chat agéntico interno e integraciones MCP; hoy profundizo en AI engineering.
+  summary_title: "Resumen"
+  experience_title: "Experiencia"
+  education_title: "Educación"
+  skills_title: "Habilidades"
+  projects_title: "Proyectos"
+  certifications_title: "Certificaciones"
+  languages_title: "Idiomas"
+  present: "Actualidad"
+  tech_label: "Tecnologías"
+  degree_in: "en"
+  download: "Descargar PDF"
+  switch_label: "View in English"
+  switch_lang: "en"
+  terms:
+    "Languages": "Lenguajes"
+    "Testing": "Testing"
+    "Cloud & Infra": "Cloud e infraestructura"
+    "Data & Messaging": "Datos y mensajería"
+    "CI/CD & Tools": "CI/CD y herramientas"
+    "Spanish": "Español"
+    "English": "Inglés"
+    "Self-hosted Go + HTMX portfolio and resume manager with ATS-optimized PDF export.": "Portfolio y gestor de CV self-hosted en Go + HTMX con exportación a PDF optimizada para ATS."
+    "Professional Developer": "Desarrollo profesional"
+    "Native": "Nativo"
+    "Advanced": "Avanzado"
+    "Intermediate": "Intermedio"

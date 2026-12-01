@@ -9,6 +9,24 @@ meta:
   website: lditzel.dev
 
 experience:
+  - company: MercadoLibre
+    title: Senior Software Engineer
+    location: GenAI Platform · Buenos Aires, Argentina
+    start: October 2025
+    end: June 2026
+    current: false
+    bullets:
+      - >-
+        Developed backend features for MercadoLibre's internal agentic chat platform (Node.js, MongoDB): MCP tool integration with per-user OAuth, multi-provider LLM responses streamed over SSE, and conversation history management.
+      - >-
+        Built MCP servers exposing internal tools and data to the chat's agents, making company systems usable from natural-language conversations.
+      - >-
+        Developed the Go chat backend for Fury for Business: conversation lifecycle with metadata/content split across NoSQL and KVS, n8n multi-agent execution with timeouts and stuck-conversation recovery, document-grounded answers via the internal RAG service, and BigQuery interaction analytics.
+      - >-
+        Shipped two Go microservices on Fury: a PII-aware NoSQL gateway (command-pattern query DSL, field-level CKaaS encryption) and a Web Push service (VAPID, RFC 8292/8030) with idempotent subscriptions and OpenTelemetry metrics.
+      - >-
+        Built React micro frontends (Webpack Module Federation, Zustand) for the AI chat with real-time SSE streaming and OAuth agent authentication, and contributed to an AI slide generator (Next.js, PDF/PPTX export).
+
   - company: Redbee Studios
     title: Software Engineer
     location: Payway · Buenos Aires, Argentina
@@ -22,7 +40,7 @@ experience:
         to process .gz files, validate domain models, and generate .csv output reports.
       - Drove event-driven architecture with Apache Kafka, increasing revenue and
         eliminating manual data collection for the financial team.
-      - Led architecture design sessions and collaborated with stakeholders on
+      - Contributed to architecture design sessions and collaborated with stakeholders on
         backlog refinement, planning, and solution delivery.
 
   - company: Deloitte
@@ -69,9 +87,11 @@ languages:
 
 skills:
   - category: Languages
-    items: [Java, Kotlin, Python, Go, SQL]
+    items: [Java, Kotlin, Go, TypeScript, Python, SQL]
   - category: Frameworks
-    items: [Spring Boot, Spring Webflux, Spring Data, Spring MVC]
+    items: [Spring Boot, Spring Webflux, Spring Data, Spring MVC, Node.js, React, Next.js]
+  - category: AI Engineering
+    items: [MCP servers & clients, Multi-provider LLM APIs, SSE streaming, n8n agent workflows, RAG integration]
   - category: Testing
     items: [JUnit, Kotest, Testcontainers, Mockito, Mockk]
   - category: Cloud & Infra
@@ -79,7 +99,7 @@ skills:
   - category: Data & Messaging
     items: [PostgreSQL, MongoDB, Redis, Apache Kafka]
   - category: CI/CD & Tools
-    items: [GitLab CI, Git, Linux, Jira, AWS CloudWatch]
+    items: [GitLab CI, Git, Linux, OpenTelemetry, AWS CloudWatch, Jira]
 
 projects:
   - name: resume-portfolio
