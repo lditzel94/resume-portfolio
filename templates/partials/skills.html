@@ -1,9 +1,9 @@
 {{define "skills"}}
-{{if .}}
+{{if .Resume.Skills}}
 <section class="resume-section" aria-labelledby="skills-heading">
-  <h2 id="skills-heading">Skills</h2>
+  <h2 id="skills-heading">{{.T.SkillsTitle}}</h2>
   <dl class="skills-list">
-    {{range .}}
+    {{range .Resume.Skills}}
     <div class="skill-group">
       <dt>{{.Category}}</dt>
       <dd>{{range $i, $item := .Items}}{{if $i}}, {{end}}{{$item}}{{end}}</dd>

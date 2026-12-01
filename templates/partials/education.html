@@ -1,17 +1,15 @@
 {{define "education"}}
-{{if .}}
+{{if .Resume.Education}}
 <section class="resume-section" aria-labelledby="education-heading">
-  <h2 id="education-heading">Education</h2>
-  {{range .}}
+  <h2 id="education-heading">{{.T.EducationTitle}}</h2>
+  {{range .Resume.Education}}
   <article class="education-entry">
     <header class="entry-header">
-      <h3>{{.Degree}} in {{.Field}}</h3>
-      <span class="company">{{.Institution}}</span>
-      <span class="entry-meta">
+      <div class="entry-line">
+        <h3>{{.Degree}}{{if .Field}} {{$.T.DegreeIn}} {{.Field}}{{end}} <span class="company">· {{.Institution}}</span></h3>
         <span class="dates">{{.Start}} — {{.End}}</span>
-        {{if .GPA}}<span class="gpa">GPA: {{.GPA}}</span>{{end}}
-        {{if .Honors}}<span class="honors">{{.Honors}}</span>{{end}}
-      </span>
+      </div>
+      {{if or .GPA .Honors}}<span class="entry-meta">{{if .GPA}}GPA: {{.GPA}}{{end}} {{.Honors}}</span>{{end}}
     </header>
   </article>
   {{end}}

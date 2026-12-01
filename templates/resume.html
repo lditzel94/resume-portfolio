@@ -1,52 +1,67 @@
 {{define "content"}}
+{{$m := .Resume.Meta}}
 <main class="resume">
 
   <header class="resume-header">
-    <h1>{{.Meta.Name}}</h1>
-    <p class="resume-title">{{.Meta.Title}}</p>
+    <div class="resume-id">
+      <h1>{{$m.Name}}</h1>
+      <p class="resume-title">{{$m.Title}}</p>
+    </div>
+    <svg class="resume-mark" viewBox="0 0 64 64" aria-hidden="true">
+      <rect width="64" height="64" rx="14" fill="#0a0a0b"/>
+      <path d="M18 14 V50 H30 V14 H35 C46 14 50 22 50 32 C50 42 46 50 35 50 H30" fill="none" stroke="#f5f5f4" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="30" cy="50" r="5.4" fill="#f4b740"/>
+    </svg>
     <address class="resume-contact">
-      <span>{{.Meta.Email}}</span>
-      <span>{{.Meta.Phone}}</span>
-      <span>{{.Meta.Location}}</span>
-      {{if .Meta.LinkedIn}}<span><a href="https://{{.Meta.LinkedIn}}">{{.Meta.LinkedIn}}</a></span>{{end}}
-      {{if .Meta.GitHub}}<span><a href="https://{{.Meta.GitHub}}">{{.Meta.GitHub}}</a></span>{{end}}
+      <span>{{$m.Location}}</span>
+      <span><a href="mailto:{{$m.Email}}">{{$m.Email}}</a></span>
+      {{if $m.Phone}}<span>{{$m.Phone}}</span>{{end}}
+      {{if $m.Website}}<span><a href="https://{{$m.Website}}">{{$m.Website}}</a></span>{{end}}
+      {{if $m.GitHub}}<span><a href="https://{{$m.GitHub}}">{{$m.GitHub}}</a></span>{{end}}
+      {{if $m.LinkedIn}}<span><a href="https://{{$m.LinkedIn}}">{{$m.LinkedIn}}</a></span>{{end}}
     </address>
-    {{if .Meta.Summary}}
-    <section class="resume-summary" aria-label="Professional Summary">
-      <p>{{.Meta.Summary}}</p>
-    </section>
-    {{end}}
   </header>
 
-  {{template "experience" .Experience}}
-  {{template "education" .Education}}
-  {{template "skills" .Skills}}
+  {{if $m.Summary}}
+  <section class="resume-section" aria-labelledby="summary-heading">
+    <h2 id="summary-heading">{{.T.SummaryTitle}}</h2>
+    <p class="resume-summary">{{$m.Summary}}</p>
+  </section>
+  {{end}}
 
-  {{if .Projects}}
+  {{template "experience" .}}
+  {{template "skills" .}}
+
+  {{if .Resume.Projects}}
   <section class="resume-section" aria-labelledby="projects-heading">
-    <h2 id="projects-heading">Projects</h2>
-    {{range .Projects}}
+    <h2 id="projects-heading">{{.T.ProjectsTitle}}</h2>
+    {{range .Resume.Projects}}
     <article class="project-entry">
-      <h3>
-        {{if .URL}}<a href="https://{{.URL}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}
-      </h3>
+      <h3>{{if .URL}}<a href="https://{{.URL}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}</h3>
       <p>{{.Description}}</p>
-      {{if .Tech}}<p class="tech-list"><strong>Tech:</strong> {{range $i, $t := .Tech}}{{if $i}}, {{end}}{{$t}}{{end}}</p>{{end}}
+      {{if .Tech}}<p class="tech-list"><strong>{{$.T.TechLabel}}:</strong> {{range $i, $t := .Tech}}{{if $i}}, {{end}}{{$t}}{{end}}</p>{{end}}
     </article>
     {{end}}
   </section>
   {{end}}
 
-  {{if .Certifications}}
+  {{template "education" .}}
+
+  {{if .Resume.Certifications}}
   <section class="resume-section" aria-labelledby="certs-heading">
-    <h2 id="certs-heading">Certifications</h2>
+    <h2 id="certs-heading">{{.T.CertificationsTitle}}</h2>
     <ul class="cert-list">
-      {{range .Certifications}}
-      <li>
-        <strong>{{.Name}}</strong> — {{.Issuer}}{{if .Date}}, {{.Date}}{{end}}
-      </li>
+      {{range .Resume.Certifications}}
+      <li><strong>{{.Name}}</strong> — {{.Issuer}}{{if .Date}}, {{.Date}}{{end}}</li>
       {{end}}
     </ul>
+  </section>
+  {{end}}
+
+  {{if .Resume.Languages}}
+  <section class="resume-section" aria-labelledby="languages-heading">
+    <h2 id="languages-heading">{{.T.LanguagesTitle}}</h2>
+    <p class="lang-list">{{range $i, $l := .Resume.Languages}}{{if $i}} · {{end}}{{$l.Name}} ({{level $l.Level}}){{end}}</p>
   </section>
   {{end}}
 
