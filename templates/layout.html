@@ -1,15 +1,22 @@
 {{define "layout"}}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{.Lang}}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{.Meta.Name}} — Resume</title>
+  <title>{{.T.FileName}}</title>
+  <meta name="description" content="{{.Resume.Meta.Name}} — {{.Resume.Meta.Title}}" />
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" />
   <link rel="stylesheet" href="/static/css/resume.css" />
-  <script src="/static/js/htmx.min.js" defer></script>
 </head>
 <body>
+  <nav class="resume-toolbar" aria-label="Resume actions">
+    <a class="toolbar-link" href="/resume?lang={{.T.SwitchLang}}" hreflang="{{.T.SwitchLang}}">{{.T.SwitchLabel}}</a>
+    <button type="button" class="toolbar-btn" onclick="window.print()">{{.T.Download}}</button>
+  </nav>
   {{template "content" .}}
 </body>
 </html>

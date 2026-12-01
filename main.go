@@ -27,7 +27,7 @@ func main() {
 
 	mux.HandleFunc("/", handlers.PortfolioHandler(dataPath, i18nDir, tmplDir))
 	mux.HandleFunc("/section/", handlers.SectionHandler(dataPath, i18nDir, tmplDir))
-	mux.HandleFunc("/resume", handlers.ResumeHandler(dataPath, tmplDir))
+	mux.HandleFunc("/resume", handlers.ResumeHandler(dataPath, i18nDir, tmplDir))
 	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir(staticDir))))
 
 	port := os.Getenv("PORT")

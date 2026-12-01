@@ -1,16 +1,15 @@
 {{define "experience"}}
-{{if .}}
+{{if .Resume.Experience}}
 <section class="resume-section" aria-labelledby="experience-heading">
-  <h2 id="experience-heading">Experience</h2>
-  {{range .}}
+  <h2 id="experience-heading">{{.T.ExperienceTitle}}</h2>
+  {{range .Resume.Experience}}
   <article class="experience-entry">
     <header class="entry-header">
-      <h3>{{.Title}}</h3>
-      <span class="company">{{.Company}}</span>
-      <span class="entry-meta">
-        <span class="location">{{.Location}}</span>
-        <span class="dates">{{.Start}} — {{if .Current}}Present{{else}}{{.End}}{{end}}</span>
-      </span>
+      <div class="entry-line">
+        <h3>{{.Title}} <span class="company">· {{.Company}}</span></h3>
+        <span class="dates">{{.Start}} — {{if .Current}}{{$.T.Present}}{{else}}{{.End}}{{end}}</span>
+      </div>
+      <span class="entry-meta">{{.Location}}</span>
     </header>
     {{if .Bullets}}
     <ul class="bullets">

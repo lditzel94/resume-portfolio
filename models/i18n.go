@@ -80,6 +80,26 @@ type I18nContactModal struct {
 	Cancel             string `yaml:"cancel"`
 }
 
+type I18nResume struct {
+	FileName            string            `yaml:"file_name"`
+	Headline            string            `yaml:"headline"`
+	Summary             string            `yaml:"summary"`
+	SummaryTitle        string            `yaml:"summary_title"`
+	ExperienceTitle     string            `yaml:"experience_title"`
+	EducationTitle      string            `yaml:"education_title"`
+	SkillsTitle         string            `yaml:"skills_title"`
+	ProjectsTitle       string            `yaml:"projects_title"`
+	CertificationsTitle string            `yaml:"certifications_title"`
+	LanguagesTitle      string            `yaml:"languages_title"`
+	Present             string            `yaml:"present"`
+	TechLabel           string            `yaml:"tech_label"`
+	DegreeIn            string            `yaml:"degree_in"`
+	Download            string            `yaml:"download"`
+	SwitchLabel         string            `yaml:"switch_label"`
+	SwitchLang          string            `yaml:"switch_lang"`
+	Terms               map[string]string `yaml:"terms"`
+}
+
 type I18n struct {
 	Nav          I18nNav          `yaml:"nav"`
 	Status       I18nStatus       `yaml:"status"`
@@ -91,4 +111,5 @@ type I18n struct {
 	Links        I18nLinks        `yaml:"links"`
 	Footer       I18nFooter       `yaml:"footer"`
 	ContactModal I18nContactModal `yaml:"contact_modal"`
+	Resume       I18nResume       `yaml:"resume"`
 }
